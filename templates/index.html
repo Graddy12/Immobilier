@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prédiction Immobilier - Boston</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>Analyse Prédictive Immobilière</h1>
+      <p>Intelligence artificielle avancée pour l'estimation de la valeur foncière basée sur l'expertise historique de
+        Boston.</p>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <div class="flash-messages">
+      {% for message in messages %}
+      <div class="alert">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('predict') }}" method="POST" class="prediction-form">
+      <div class="form-grid">
+        {% for feature in features %}
+        <div class="form-group">
+          <label for="{{ feature.name }}">{{ feature.label }}</label>
+          <input type="number" step="any" name="{{ feature.name }}" id="{{ feature.name }}"
+            value="{{ feature.default }}" placeholder="0.00" required>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="form-submit">
+        <button type="submit" class="btn">
+          <span>Générer l'Estimation Prédictive</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</body>
+
+</html>

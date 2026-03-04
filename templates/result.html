@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résultat de la Prédiction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Estimation Terminée</h1>
+            <p>Le calcul a été effectué avec succès par nos algorithmes.</p>
+        </header>
+
+        <div class="result-card">
+            <h2>Valeur Estimée de la Propriété</h2>
+            <div class="prediction-display">
+                <span class="prediction-value">${{ prediction }}</span>
+                <span class="prediction-unit">k</span>
+            </div>
+            <p class="result-description">Cette valeur représente le prix médian estimé en milliers de dollars sur la
+                base des variables environnementales et structurelles fournies.</p>
+        </div>
+
+        <div class="action-area">
+            <a href="{{ url_for('index') }}" class="btn secondary">
+                <span>← Retour au formulaire</span>
+            </a>
+        </div>
+    </div>
+</body>
+
+</html>
